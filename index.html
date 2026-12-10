@@ -1262,7 +1262,7 @@ function renderSrcFile(focusLast) {
     });
     box.append(
         h('div', { class: 'section-title' }, h('span', null, 'File')),
-        draft.sections.length ? mods : h('p', { class: 'form-note', style: 'margin:0 0 10px' }, 'A Markdown file you export with the core. Give it a few sections.'),
+        draft.sections.length ? mods : h('p', { class: 'form-note', style: 'margin:0 0 10px' }, 'A markdown file for local knowledge. Start creating here or create on your device directly.'),
         h('div', { class: 'row', style: 'margin-top:10px' },
             h('button', { type: 'button', class: 'btn btn-sm', onclick: () => { draft.sections.push({ heading: '', points: [] }); renderSrcFile(true); } }, '+ Add section')));
     requestAnimationFrame(() => box.querySelectorAll('textarea').forEach(autosize));
@@ -1347,7 +1347,7 @@ function renderExport() {
     });
 
     const skipped = ctx.sources.filter(e => e.kind === 'file' && !files.some(f => f.source === e));
-    const notes = [`Paste ${ctx.coreFile} as system prompt, instructions, preferences, CLAUDE.md, AGENTS.md etc.`];
+    const notes = [`Paste ${ctx.coreFile} as CLAUDE.md, AGENTS.md, instructions, preferences etc.`];
     if (files.length > 1) notes.push(`Local source files default to ${FILES_DIR} in user directory. Update ${ctx.coreFile} with custom locations.`);
     if (skipped.length) notes.push(`Not exported: ${skipped.map(e => '“' + e.title + '”').join(', ')}. Another file has the same name, so give ${skipped.length === 1 ? 'it' : 'them'} a different location.`);
 
